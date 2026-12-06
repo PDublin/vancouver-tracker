@@ -73,7 +73,7 @@ def update_archive(records: list[dict], archive: dict[str, dict]) -> dict[str, d
 
     for row in records:
         raw_date = row.get("vote_date") or row.get("vote_start_date_time") or "unknown-date"
-meeting_date = str(raw_date)[:10]
+        meeting_date = str(raw_date)[:10]
         meeting_type = row.get("meeting_type", "Council")
         title = (
             row.get("agenda_description")
@@ -192,6 +192,10 @@ def main() -> None:
     archive = update_archive(records, archive)
     save_archive(DATA_FILE, archive)
     render_html(archive, OUTPUT_HTML)
+
+
+if __name__ == "__main__":
+    main()
 
 
 if __name__ == "__main__":
