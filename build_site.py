@@ -49,8 +49,12 @@ def is_routine_noise(title: str) -> bool:
 
 
 def fetch_recent_records(limit: int = 100) -> list[dict]:
-    params = {"limit": limit, "order_by": "meeting_date DESC"}
-    response = requests.get(API_URL, params=params, timeout=20)
+    headers = {"User-Agent": "VancouverCouncilTracker/1.0"}
+    params = {
+        "limit": limit,
+        "order_by": "vote_start_date_time DESC",
+    }
+    response = requests.get(API_URL, params=params, headers=headers, timeout=20)
     response.raise_for_status()
     return response.json().get("results", [])
 
