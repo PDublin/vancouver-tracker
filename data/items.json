@@ -405,7 +405,7 @@
     "meeting_type": "Council",
     "agenda_description": "19. CD-1 Rezoning: 2345-2349 Main Street - Motion as Approved",
     "decision": "Carried Unanimously",
-    "summary": "",
+    "summary": "City Council unanimously approved a rezoning application (CD-1) for the property located at 2345-2349 Main Street. This decision directly affects the specific site and area encompassed by these addresses on Main Street.",
     "votes": {
       "in_favour": [
         "Councillor M Klassen",
@@ -432,7 +432,7 @@
     "meeting_type": "Council",
     "agenda_description": "19. CD-1 Rezoning: 2345-2349 Main Street - Amendment",
     "decision": "Carried",
-    "summary": "",
+    "summary": "City Council approved a rezoning amendment for the properties located at 2345-2349 Main Street under CD-1 guidelines. This decision directly affects the specific site and area addressed by the 2345-2349 Main Street rezoning application.",
     "votes": {
       "in_favour": [
         "Mayor K Sim",
@@ -460,7 +460,7 @@
     "meeting_type": "Council",
     "agenda_description": "19. CD-1 Rezoning: 2345-2349 Main Street - Withdrawal Motion on the Main Motion",
     "decision": "Lost",
-    "summary": "",
+    "summary": "A motion was introduced to withdraw a rezoning proposal for 2345-2349 Main Street, but the motion failed. As a result, the properties and area involved in the rezoning application remain affected by the ongoing process.",
     "votes": {
       "in_favour": [
         "Mayor P Fry",
@@ -488,7 +488,7 @@
     "meeting_type": "Council",
     "agenda_description": "18. CD-1 Rezoning: 8427-8483 Cambie Street",
     "decision": "Carried Unanimously",
-    "summary": "",
+    "summary": "Vancouver City Council unanimously approved a rezoning application for the properties located at 8427-8483 Cambie Street to change their Comprehensive Development (CD-1) status. This decision directly affects the specific area and properties along Cambie Street included in the application.",
     "votes": {
       "in_favour": [
         "Councillor S Kirby-Yung",
@@ -515,7 +515,7 @@
     "meeting_type": "Council",
     "agenda_description": "26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue",
     "decision": "Carried",
-    "summary": "",
+    "summary": "City Council approved closing and exchanging portions of the road next to 961 West 19th Avenue. This decision directly affects the property and adjacent roadway at that location.",
     "votes": {
       "in_favour": [
         "Councillor L Dominato"
