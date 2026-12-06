@@ -49,7 +49,16 @@ jobs:
           git add data/items.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: update council voting archive"
-            git pull --rebase origin main
+            if ! git pull --rebase origin main; then
+              git rebase --abort
+              git fetch origin main
+              git reset --hard origin/main
+              python build_site.py
+              git add data/items.json
+              if ! git diff --staged --quiet; then
+                git commit -m "chore: update council voting archive"
+              fi
+            fi
             git push
           fi
 
