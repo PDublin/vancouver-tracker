@@ -12,9 +12,9 @@ VOTING_API_URL = (
     "https://opendata.vancouver.ca/api/explore/v2.1/catalog/"
     "datasets/council-voting-records/records"
 )
-MEETINGS_API_URL = (
-    "https://opendata.vancouver.ca/api/explore/v2.1/catalog/"
-    "datasets/council-meetings/records"
+UPCOMING_API_URL = (
+    "https://api.vancouver.ca/App/CouncilMeetings/"
+    "CouncilMeetings.API/api/CouncilMeetings"
 )
 DATA_FILE = "data/items.json"
 OUTPUT_HTML = "public/index.html"
@@ -66,55 +66,102 @@ def fetch_recent_votes(limit: int = 100) -> list[dict]:
     return response.json().get("results", [])
 
 
-from bs4 import BeautifulSoup
+def fetch_upcoming_meetings(limit: int = 40) -> list[dict]:
+    headers = {
+        "User-Agent": "VancouverCouncilTracker/1.0",
+        "Accept": "application/json",
+    }
+    params = {"type": "upcoming"}
+    items: list[dict] = []
 
-COUNCIL_MEETINGS_URL = (
-    "https://vancouver.ca/your-government/"
-    "speak-at-city-council-meetings.aspx"
-)
-
-def fetch_upcoming_meetings(limit: int = 20) -> list[dict]:
-    headers = {"User-Agent": "VancouverCouncilTracker/1.0"}
     try:
-        resp = requests.get(COUNCIL_MEETINGS_URL, headers=headers, timeout=20)
+        resp = requests.get(UPCOMING_API_URL, params=params, headers=headers, timeout=20)
         resp.raise_for_status()
-        soup = BeautifulSoup(resp.text, "html.parser")
+        data = resp.json()
 
-        meetings: list[dict] = []
-        seen_titles: set[str] = set()
+        meetings = (
+            data
+            if isinstance(data, list)
+            else data.get("results") or data.get("meetings") or data.get("items") or []
+        )
 
-        # Look for headings or agenda links mentioning upcoming dates or committees
-        for el in soup.find_all(["h2", "h3", "a"]):
-            text = " ".join(el.get_text().split()).strip()
-            if not text or len(text) < 12 or len(text) > 180:
+        for m in meetings:
+            if not isinstance(m, dict):
                 continue
-            lower = text.lower()
-            if any(k in lower for k in ["council", "committee", "hearing", "2026", "2027"]):
-                if "sign up to speak" in lower or "how to speak" in lower:
-                    continue
-                if text in seen_titles:
-                    continue
-                seen_titles.add(text)
 
-                href = ""
-                if el.name == "a" and el.get("href"):
-                    href = el["href"]
-                    if href.startswith("/"):
-                        href = f"https://vancouver.ca{href}"
+            raw_date = (
+                m.get("meetingDate")
+                or m.get("date")
+                or m.get("startDate")
+                or m.get("meeting_date")
+                or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            )
+            meeting_date = str(raw_date)[:10]
+            meeting_type = (
+                m.get("meetingType")
+                or m.get("type")
+                or m.get("committeeName")
+                or "Council"
+            )
+            meeting_title = (
+                m.get("title")
+                or m.get("name")
+                or m.get("description")
+                or f"{meeting_type} Meeting"
+            )
+            agenda_url = (
+                m.get("agendaUrl")
+                or m.get("url")
+                or m.get("link")
+                or "https://app.vancouver.ca/councilMeetingPublic/"
+            )
 
-                meetings.append({
-                    "meeting_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-                    "meeting_type": "Upcoming Agenda",
-                    "agenda_description": text,
-                    "agenda_url": href,
-                })
-                if len(meetings) >= limit:
-                    break
+            nested_items = (
+                m.get("agendaItems")
+                or m.get("items")
+                or m.get("motions")
+                or m.get("reports")
+                or []
+            )
 
-        return meetings
+            if isinstance(nested_items, list) and nested_items:
+                for sub in nested_items:
+                    if not isinstance(sub, dict):
+                        continue
+                    title = (
+                        sub.get("title")
+                        or sub.get("description")
+                        or sub.get("subject")
+                        or sub.get("agendaDescription")
+                        or ""
+                    ).strip()
+                    if not title or is_routine_noise(title):
+                        continue
+                    items.append({
+                        "meeting_date": meeting_date,
+                        "meeting_type": str(meeting_type),
+                        "agenda_description": title,
+                        "agenda_url": sub.get("url") or agenda_url,
+                    })
+                    if len(items) >= limit:
+                        return items
+            else:
+                title = str(meeting_title).strip()
+                if title and not is_routine_noise(title):
+                    items.append({
+                        "meeting_date": meeting_date,
+                        "meeting_type": str(meeting_type),
+                        "agenda_description": f"{title} ({meeting_date})",
+                        "agenda_url": agenda_url,
+                    })
+                    if len(items) >= limit:
+                        break
+
     except Exception as exc:
-        print(f"Upcoming meetings scrape skipped: {exc}")
-        return []
+        print(f"Upcoming meetings API fetch failed: {exc}")
+
+    return items
+
 
 def update_archive(
     vote_rows: list[dict],
@@ -136,14 +183,10 @@ def update_archive(
 
     # 1. Process upcoming scheduled meetings/agendas
     for row in meeting_rows:
-        raw_date = row.get("meeting_date") or row.get("date") or "unknown-date"
+        raw_date = row.get("meeting_date") or "unknown-date"
         meeting_date = str(raw_date)[:10]
-        meeting_type = row.get("meeting_type") or row.get("title") or "Council"
-        title = (
-            row.get("agenda_description")
-            or row.get("description")
-            or f"{meeting_type} Meeting"
-        ).strip()
+        meeting_type = row.get("meeting_type") or "Council"
+        title = (row.get("agenda_description") or "").strip()
 
         if is_routine_noise(title):
             continue
@@ -154,8 +197,9 @@ def update_archive(
         entry["meeting_date"] = meeting_date
         entry["meeting_type"] = meeting_type
         entry["agenda_description"] = title
-        entry["decision"] = "Upcoming"
-        entry["agenda_url"] = row.get("agenda_url") or row.get("url") or ""
+        entry["agenda_url"] = row.get("agenda_url") or entry["agenda_url"]
+        if not entry["decision"]:
+            entry["decision"] = "Upcoming"
 
         if item_id in archive and archive[item_id].get("summary"):
             entry["summary"] = archive[item_id]["summary"]
@@ -333,7 +377,6 @@ def render_html(archive: dict[str, dict], out_path: str) -> None:
         else:
             voted_items.append(item)
 
-    # Upcoming: soonest first; Voted on: most recent first
     upcoming_items.sort(key=lambda x: x.get("meeting_date", "9999-99-99"))
     voted_items.sort(key=lambda x: x.get("meeting_date", ""), reverse=True)
 
@@ -367,7 +410,7 @@ def render_html(archive: dict[str, dict], out_path: str) -> None:
 <body>
   <header>
     <h1>Vancouver City Council Tracker</h1>
-    <p class="sub">Filtered public items from City of Vancouver Open Data with AI plain-language summaries &middot; Updated {updated_at}</p>
+    <p class="sub">Filtered public items from City of Vancouver with AI plain-language summaries &middot; Updated {updated_at}</p>
     <nav class="nav">
       <a href="#upcoming">Upcoming Decisions ({len(upcoming_items)})</a>
       <a href="#voted">Already Voted On ({len(voted_items)})</a>
@@ -393,7 +436,7 @@ def render_html(archive: dict[str, dict], out_path: str) -> None:
 def main() -> None:
     archive = load_archive(DATA_FILE)
     vote_rows = fetch_recent_votes(limit=100)
-    meeting_rows = fetch_upcoming_meetings(limit=30)
+    meeting_rows = fetch_upcoming_meetings(limit=40)
     archive = update_archive(vote_rows, meeting_rows, archive)
     archive = generate_missing_summaries(archive, max_per_run=15)
     save_archive(DATA_FILE, archive)
