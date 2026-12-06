@@ -49,6 +49,7 @@ jobs:
           git add data/items.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: update council voting archive"
+            git pull --rebase origin main
             git push
           fi
 
