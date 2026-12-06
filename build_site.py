@@ -112,6 +112,10 @@ def fetch_upcoming_meetings(limit: int = 40) -> list[dict]:
             if isinstance(data, list)
             else data.get("results") or data.get("meetings") or data.get("items") or []
         )
+        print(f"Upcoming API returned {len(meetings)} meeting(s).")
+        if meetings and isinstance(meetings[0], dict):
+            print("Sample meeting keys:", list(meetings[0].keys()))
+            print("Sample meeting:", str(meetings[0])[:400])
 
         for m in meetings:
             if not isinstance(m, dict):
@@ -121,6 +125,7 @@ def fetch_upcoming_meetings(limit: int = 40) -> list[dict]:
                 m.get("meetingDate")
                 or m.get("date")
                 or m.get("startDate")
+                or m.get("meetingStartDate")
                 or m.get("meeting_date")
                 or datetime.now(timezone.utc).strftime("%Y-%m-%d")
             )
@@ -129,17 +134,20 @@ def fetch_upcoming_meetings(limit: int = 40) -> list[dict]:
                 m.get("meetingType")
                 or m.get("type")
                 or m.get("committeeName")
+                or m.get("meetingName")
                 or "Council"
             )
             meeting_title = (
                 m.get("title")
                 or m.get("name")
                 or m.get("description")
+                or m.get("meetingTitle")
                 or f"{meeting_type} Meeting"
             )
             agenda_url = (
                 m.get("agendaUrl")
                 or m.get("agendaLink")
+                or m.get("agendaHtmlUrl")
                 or m.get("url")
                 or m.get("link")
                 or ""
@@ -147,9 +155,10 @@ def fetch_upcoming_meetings(limit: int = 40) -> list[dict]:
             if agenda_url.startswith("/"):
                 agenda_url = f"https://council.vancouver.ca{agenda_url}"
 
-            parsed_titles = parse_agenda_html(
-                agenda_url,
-                {"User-Agent": "VancouverCouncilTracker/1.0"},
+            parsed_titles = (
+                parse_agenda_html(agenda_url, {"User-Agent": "VancouverCouncilTracker/1.0"})
+                if agenda_url.endswith((".htm", ".html"))
+                else []
             )
 
             if parsed_titles:
