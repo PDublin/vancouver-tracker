@@ -22,7 +22,8 @@
       "opposed": [],
       "abstained": [],
       "absent": []
-    }
+    },
+    "summary": "Vancouver City Council unanimously approved the cancellation of the 2025 tax sale for the property located at 1208 - 1575 West 10th Avenue. This decision directly affects the specific property and owner associated with that address."
   },
   "unknown-date::Special Council::1. Public Safety Plebiscite": {
     "item_id": "unknown-date::Special Council::1. Public Safety Plebiscite",
@@ -49,7 +50,8 @@
         "Councillor S Orr",
         "Councillor R Bligh"
       ]
-    }
+    },
+    "summary": "City Council carried a motion regarding a Public Safety Plebiscite during a Special Council meeting. The decision affects the public safety sector and residents within the City of Vancouver."
   },
   "unknown-date::Special Council::1. Public Safety Plebiscite - Amendment": {
     "item_id": "unknown-date::Special Council::1. Public Safety Plebiscite - Amendment",
@@ -76,7 +78,8 @@
         "Mayor P Fry"
       ],
       "absent": []
-    }
+    },
+    "summary": "City Council considered and defeated a proposed amendment regarding a public safety plebiscite during a special meeting. The decision affects all Vancouver residents within the city's jurisdiction."
   },
   "unknown-date::Council::NEW BUSINESS - Emancipation Day Motion": {
     "item_id": "unknown-date::Council::NEW BUSINESS - Emancipation Day Motion",
@@ -102,7 +105,8 @@
       "absent": [
         "Councillor B Montague"
       ]
-    }
+    },
+    "summary": "City Council unanimously approved a new business motion to recognize and observe Emancipation Day in Vancouver. The decision applies city-wide and affects all local residents."
   },
   "unknown-date::Council::21. CD-1 Rezoning: 5027-5053 Boundary Road": {
     "item_id": "unknown-date::Council::21. CD-1 Rezoning: 5027-5053 Boundary Road",
@@ -129,7 +133,8 @@
       "absent": [
         "Councillor B Montague"
       ]
-    }
+    },
+    "summary": "City Council unanimously approved a rezoning application for the property located at 5027-5053 Boundary Road. This decision directly affects the specific site and area included in the CD-1 rezoning proposal."
   },
   "unknown-date::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Motion as Approved": {
     "item_id": "unknown-date::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Motion as Approved",
@@ -155,7 +160,8 @@
       "absent": [
         "Councillor B Montague"
       ]
-    }
+    },
+    "summary": "Vancouver City Council unanimously approved a rezoning application for the property at 2345-2349 Main Street. This decision affects the specified address and the immediate local area."
   },
   "unknown-date::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Amendment": {
     "item_id": "unknown-date::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Amendment",
@@ -182,7 +188,8 @@
       "absent": [
         "Councillor B Montague"
       ]
-    }
+    },
+    "summary": "Vancouver City Council approved a rezoning amendment for the property located at 2345-2349 Main Street. This decision affects the specified site within the local area."
   },
   "unknown-date::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Withdrawal Motion on the Main Motion": {
     "item_id": "unknown-date::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Withdrawal Motion on the Main Motion",
@@ -209,7 +216,8 @@
         "Councillor M Klassen",
         "Councillor B Montague"
       ]
-    }
+    },
+    "summary": "City Council voted down a motion to withdraw a rezoning proposal for 2345-2349 Main Street. This decision affects the specific property located at 2345-2349 Main Street."
   },
   "unknown-date::Council::18. CD-1 Rezoning: 8427-8483 Cambie Street": {
     "item_id": "unknown-date::Council::18. CD-1 Rezoning: 8427-8483 Cambie Street",
@@ -235,7 +243,8 @@
       "absent": [
         "Mayor K Sim"
       ]
-    }
+    },
+    "summary": "Vancouver City Council unanimously approved a rezoning application for the properties located at 8427 to 8483 Cambie Street. This decision directly affects the specified area along Cambie Street by changing its Comprehensive Development (CD-1) zoning."
   },
   "unknown-date::Council::26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue": {
     "item_id": "unknown-date::Council::26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue",
@@ -250,7 +259,8 @@
       "opposed": [],
       "abstained": [],
       "absent": []
-    }
+    },
+    "summary": "City Council approved closing and exchanging portions of the public road next to 961 West 19th Avenue. This decision directly affects the area and property immediately adjacent to 961 West 19th Avenue."
   },
   "2026-10-27::Council::1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue": {
     "item_id": "2026-10-27::Council::1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue",
@@ -258,7 +268,7 @@
     "meeting_type": "Council",
     "agenda_description": "1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue",
     "decision": "Carried Unanimously",
-    "summary": "",
+    "summary": "City Council unanimously approved the cancellation of the 2025 tax sale for the property located at 1208 - 1575 West 10th Avenue. This decision directly affects the owner and tax status of that specific property.",
     "votes": {
       "in_favour": [
         "Councillor L Dominato",
@@ -284,7 +294,7 @@
     "meeting_type": "Special Council",
     "agenda_description": "1. Public Safety Plebiscite",
     "decision": "Carried",
-    "summary": "",
+    "summary": "City Council carried a motion regarding a public safety plebiscite during a special meeting. The decision affects residents within the City of Vancouver.",
     "votes": {
       "in_favour": [
         "Mayor K Sim",
@@ -312,7 +322,7 @@
     "meeting_type": "Special Council",
     "agenda_description": "1. Public Safety Plebiscite - Amendment",
     "decision": "Lost",
-    "summary": "",
+    "summary": "Vancouver City Council considered and rejected a proposed amendment regarding a public safety plebiscite. The decision affects residents throughout the City of Vancouver.",
     "votes": {
       "in_favour": [
         "Councillor L Maloney"
@@ -340,7 +350,7 @@
     "meeting_type": "Council",
     "agenda_description": "NEW BUSINESS - Emancipation Day Motion",
     "decision": "Carried Unanimously",
-    "summary": "",
+    "summary": "City Council unanimously approved a motion regarding Emancipation Day as new business. The decision applies generally to the city.",
     "votes": {
       "in_favour": [
         "Councillor S Kirby-Yung",
@@ -367,7 +377,7 @@
     "meeting_type": "Council",
     "agenda_description": "21. CD-1 Rezoning: 5027-5053 Boundary Road",
     "decision": "Carried Unanimously",
-    "summary": "",
+    "summary": "City Council unanimously approved a rezoning application for the property located at 5027-5053 Boundary Road (CD-1). This decision affects the specific site and area included in the Boundary Road rezoning project.",
     "votes": {
       "in_favour": [
         "Councillor P Meiszner",
