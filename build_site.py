@@ -121,14 +121,16 @@ def update_archive(records: list[dict], archive: dict[str, dict]) -> dict[str, d
 
     return archive
 
-
 def generate_missing_summaries(archive: dict[str, dict], max_per_run: int = 15) -> dict[str, dict]:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         print("GEMINI_API_KEY not set; skipping summary generation.")
         return archive
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(
+        api_key=api_key,
+        http_options={"timeout": 20000},
+    )
     generated = 0
 
     # Process newest items first
@@ -155,7 +157,7 @@ def generate_missing_summaries(archive: dict[str, dict], max_per_run: int = 15) 
 
         try:
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=prompt,
             )
             item["summary"] = (response.text or "").strip()
@@ -166,7 +168,6 @@ def generate_missing_summaries(archive: dict[str, dict], max_per_run: int = 15) 
 
     print(f"Generated {generated} new plain-language summaries.")
     return archive
-
 
 def render_html(archive: dict[str, dict], out_path: str) -> None:
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
