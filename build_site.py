@@ -66,22 +66,55 @@ def fetch_recent_votes(limit: int = 100) -> list[dict]:
     return response.json().get("results", [])
 
 
-def fetch_upcoming_meetings(limit: int = 30) -> list[dict]:
-    headers = {"User-Agent": "VancouverCouncilTracker/1.0"}
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    params = {
-        "limit": limit,
-        "where": f"meeting_date >= '{today_str}'",
-        "order_by": "meeting_date ASC",
-    }
-    try:
-        response = requests.get(MEETINGS_API_URL, params=params, headers=headers, timeout=20)
-        response.raise_for_status()
-        return response.json().get("results", [])
-    except Exception as exc:
-        print(f"Upcoming meetings fetch skipped: {exc}")
-        return []
+from bs4 import BeautifulSoup
 
+COUNCIL_MEETINGS_URL = (
+    "https://vancouver.ca/your-government/"
+    "speak-at-city-council-meetings.aspx"
+)
+
+def fetch_upcoming_meetings(limit: int = 20) -> list[dict]:
+    headers = {"User-Agent": "VancouverCouncilTracker/1.0"}
+    try:
+        resp = requests.get(COUNCIL_MEETINGS_URL, headers=headers, timeout=20)
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
+
+        meetings: list[dict] = []
+        seen_titles: set[str] = set()
+
+        # Look for headings or agenda links mentioning upcoming dates or committees
+        for el in soup.find_all(["h2", "h3", "a"]):
+            text = " ".join(el.get_text().split()).strip()
+            if not text or len(text) < 12 or len(text) > 180:
+                continue
+            lower = text.lower()
+            if any(k in lower for k in ["council", "committee", "hearing", "2026", "2027"]):
+                if "sign up to speak" in lower or "how to speak" in lower:
+                    continue
+                if text in seen_titles:
+                    continue
+                seen_titles.add(text)
+
+                href = ""
+                if el.name == "a" and el.get("href"):
+                    href = el["href"]
+                    if href.startswith("/"):
+                        href = f"https://vancouver.ca{href}"
+
+                meetings.append({
+                    "meeting_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                    "meeting_type": "Upcoming Agenda",
+                    "agenda_description": text,
+                    "agenda_url": href,
+                })
+                if len(meetings) >= limit:
+                    break
+
+        return meetings
+    except Exception as exc:
+        print(f"Upcoming meetings scrape skipped: {exc}")
+        return []
 
 def update_archive(
     vote_rows: list[dict],
