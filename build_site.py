@@ -8,9 +8,13 @@ from datetime import datetime, timezone
 import requests
 from google import genai
 
-API_URL = (
+VOTING_API_URL = (
     "https://opendata.vancouver.ca/api/explore/v2.1/catalog/"
     "datasets/council-voting-records/records"
+)
+MEETINGS_API_URL = (
+    "https://opendata.vancouver.ca/api/explore/v2.1/catalog/"
+    "datasets/council-meetings/records"
 )
 DATA_FILE = "data/items.json"
 OUTPUT_HTML = "public/index.html"
@@ -27,6 +31,7 @@ NOISE_PATTERNS = [
     r"\bvehicle for hire\b",
     r"\bnoise control by-law exception\b",
     r"\bstreet entertainment\b",
+    r"\btax sale\b",
 ]
 NOISE_REGEX = re.compile("|".join(NOISE_PATTERNS), re.IGNORECASE)
 
@@ -50,18 +55,39 @@ def is_routine_noise(title: str) -> bool:
     return bool(NOISE_REGEX.search(title))
 
 
-def fetch_recent_records(limit: int = 100) -> list[dict]:
+def fetch_recent_votes(limit: int = 100) -> list[dict]:
     headers = {"User-Agent": "VancouverCouncilTracker/1.0"}
     params = {
         "limit": limit,
         "order_by": "vote_start_date_time DESC",
     }
-    response = requests.get(API_URL, params=params, headers=headers, timeout=20)
+    response = requests.get(VOTING_API_URL, params=params, headers=headers, timeout=20)
     response.raise_for_status()
     return response.json().get("results", [])
 
 
-def update_archive(records: list[dict], archive: dict[str, dict]) -> dict[str, dict]:
+def fetch_upcoming_meetings(limit: int = 30) -> list[dict]:
+    headers = {"User-Agent": "VancouverCouncilTracker/1.0"}
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    params = {
+        "limit": limit,
+        "where": f"meeting_date >= '{today_str}'",
+        "order_by": "meeting_date ASC",
+    }
+    try:
+        response = requests.get(MEETINGS_API_URL, params=params, headers=headers, timeout=20)
+        response.raise_for_status()
+        return response.json().get("results", [])
+    except Exception as exc:
+        print(f"Upcoming meetings fetch skipped: {exc}")
+        return []
+
+
+def update_archive(
+    vote_rows: list[dict],
+    meeting_rows: list[dict],
+    archive: dict[str, dict],
+) -> dict[str, dict]:
     grouped = defaultdict(
         lambda: {
             "item_id": "",
@@ -69,12 +95,40 @@ def update_archive(records: list[dict], archive: dict[str, dict]) -> dict[str, d
             "meeting_type": "",
             "agenda_description": "",
             "decision": "",
+            "agenda_url": "",
             "summary": "",
             "votes": {"in_favour": [], "opposed": [], "abstained": [], "absent": []},
         }
     )
 
-    for row in records:
+    # 1. Process upcoming scheduled meetings/agendas
+    for row in meeting_rows:
+        raw_date = row.get("meeting_date") or row.get("date") or "unknown-date"
+        meeting_date = str(raw_date)[:10]
+        meeting_type = row.get("meeting_type") or row.get("title") or "Council"
+        title = (
+            row.get("agenda_description")
+            or row.get("description")
+            or f"{meeting_type} Meeting"
+        ).strip()
+
+        if is_routine_noise(title):
+            continue
+
+        item_id = f"{meeting_date}::{meeting_type}::{title[:120]}"
+        entry = grouped[item_id]
+        entry["item_id"] = item_id
+        entry["meeting_date"] = meeting_date
+        entry["meeting_type"] = meeting_type
+        entry["agenda_description"] = title
+        entry["decision"] = "Upcoming"
+        entry["agenda_url"] = row.get("agenda_url") or row.get("url") or ""
+
+        if item_id in archive and archive[item_id].get("summary"):
+            entry["summary"] = archive[item_id]["summary"]
+
+    # 2. Process recorded council votes
+    for row in vote_rows:
         raw_date = row.get("vote_date") or row.get("vote_start_date_time") or "unknown-date"
         meeting_date = str(raw_date)[:10]
         meeting_type = row.get("meeting_type", "Council")
@@ -96,7 +150,6 @@ def update_archive(records: list[dict], archive: dict[str, dict]) -> dict[str, d
         entry["agenda_description"] = title
         entry["decision"] = row.get("decision") or row.get("vote_result") or entry["decision"]
 
-        # Preserve an existing summary if already archived
         if item_id in archive and archive[item_id].get("summary"):
             entry["summary"] = archive[item_id]["summary"]
 
@@ -121,6 +174,24 @@ def update_archive(records: list[dict], archive: dict[str, dict]) -> dict[str, d
 
     return archive
 
+
+def is_upcoming(item: dict, today_str: str) -> bool:
+    decision = (item.get("decision") or "").strip().lower()
+    votes = item.get("votes", {})
+    has_votes = bool(
+        votes.get("in_favour")
+        or votes.get("opposed")
+        or votes.get("abstained")
+    )
+    meeting_date = item.get("meeting_date", "")
+
+    if decision in {"upcoming", "scheduled", "on agenda", "pending"}:
+        return True
+    if not has_votes and meeting_date >= today_str and meeting_date != "unknown-date":
+        return True
+    return False
+
+
 def generate_missing_summaries(archive: dict[str, dict], max_per_run: int = 15) -> dict[str, dict]:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -133,7 +204,6 @@ def generate_missing_summaries(archive: dict[str, dict], max_per_run: int = 15) 
     )
     generated = 0
 
-    # Process newest items first
     items = sorted(
         archive.values(),
         key=lambda x: x.get("meeting_date", ""),
@@ -151,7 +221,7 @@ def generate_missing_summaries(archive: dict[str, dict], max_per_run: int = 15) 
             "plain-language sentences for a local resident. State what is being proposed or decided "
             "and who or what area is affected. Stick strictly to the text provided—do not invent details.\n\n"
             f"Meeting type: {item['meeting_type']}\n"
-            f"Decision: {item['decision']}\n"
+            f"Status/Decision: {item['decision'] or 'Upcoming'}\n"
             f"Item: {item['agenda_description']}"
         )
 
@@ -162,58 +232,80 @@ def generate_missing_summaries(archive: dict[str, dict], max_per_run: int = 15) 
             )
             item["summary"] = (response.text or "").strip()
             generated += 1
-            time.sleep(1)  # Gentle pacing for free-tier rate limits
+            time.sleep(1)
         except Exception as exc:
             print(f"Summary failed for {item['item_id']}: {exc}")
 
     print(f"Generated {generated} new plain-language summaries.")
     return archive
 
-def render_html(archive: dict[str, dict], out_path: str) -> None:
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    items = sorted(
-        archive.values(),
-        key=lambda x: x.get("meeting_date", ""),
-        reverse=True,
-    )
-    updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-    cards = []
-    for item in items:
-        title = html.escape(item["agenda_description"])
-        date = html.escape(item["meeting_date"])
-        mtype = html.escape(item["meeting_type"])
-        decision = html.escape(item["decision"] or "Recorded")
-        summary = html.escape(item.get("summary") or "")
+def render_card(item: dict, upcoming: bool) -> str:
+    title = html.escape(item["agenda_description"])
+    date = html.escape(item["meeting_date"])
+    mtype = html.escape(item["meeting_type"])
+    decision = html.escape(item["decision"] or ("Upcoming" if upcoming else "Recorded"))
+    summary = html.escape(item.get("summary") or "")
+    agenda_url = item.get("agenda_url") or ""
+
+    summary_html = f"<p class='summary'>{summary}</p>" if summary else ""
+    link_html = (
+        f"<p class='tally'><a href='{html.escape(agenda_url)}' target='_blank' rel='noopener'>View Official Agenda &rarr;</a></p>"
+        if agenda_url
+        else ""
+    )
+
+    if upcoming:
+        badge_class = "badge badge-upcoming"
+        footer_html = link_html or "<p class='tally'>Scheduled for Council consideration</p>"
+    else:
+        badge_class = "badge"
         yes_count = len(item["votes"]["in_favour"])
         no_count = len(item["votes"]["opposed"])
         opposed_names = ", ".join(html.escape(n) for n in item["votes"]["opposed"])
-
-        summary_html = (
-            f"<p class='summary'>{summary}</p>"
-            if summary
-            else ""
-        )
         opposed_html = (
             f"<p class='opposed'><strong>Opposed:</strong> {opposed_names}</p>"
             if opposed_names
             else ""
         )
-
-        cards.append(
-            f"""
-            <article class="card">
-              <div class="meta">
-                <span>{date} &middot; {mtype}</span>
-                <span class="badge">{decision}</span>
-              </div>
-              <h2>{title}</h2>
-              {summary_html}
-              <p class="tally"><strong>Vote:</strong> {yes_count} In Favour / {no_count} Opposed</p>
-              {opposed_html}
-            </article>
-            """
+        footer_html = (
+            f"<p class='tally'><strong>Vote:</strong> {yes_count} In Favour / {no_count} Opposed</p>"
+            f"{opposed_html}{link_html}"
         )
+
+    return f"""
+    <article class="card">
+      <div class="meta">
+        <span>{date} &middot; {mtype}</span>
+        <span class="{badge_class}">{decision}</span>
+      </div>
+      <h2>{title}</h2>
+      {summary_html}
+      {footer_html}
+    </article>
+    """
+
+
+def render_html(archive: dict[str, dict], out_path: str) -> None:
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    upcoming_items = []
+    voted_items = []
+
+    for item in archive.values():
+        if is_upcoming(item, today_str):
+            upcoming_items.append(item)
+        else:
+            voted_items.append(item)
+
+    # Upcoming: soonest first; Voted on: most recent first
+    upcoming_items.sort(key=lambda x: x.get("meeting_date", "9999-99-99"))
+    voted_items.sort(key=lambda x: x.get("meeting_date", ""), reverse=True)
+
+    upcoming_cards = "".join(render_card(item, upcoming=True) for item in upcoming_items)
+    voted_cards = "".join(render_card(item, upcoming=False) for item in voted_items)
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -225,21 +317,38 @@ def render_html(archive: dict[str, dict], out_path: str) -> None:
     body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; background: #f8f9fa; }}
     header {{ margin-bottom: 1.5rem; }}
     .sub {{ color: #555; font-size: 0.9rem; }}
+    .nav {{ display: flex; gap: 1rem; margin-top: 0.75rem; font-size: 0.9rem; }}
+    .nav a {{ color: #1e40af; text-decoration: none; font-weight: 600; }}
+    section {{ margin-bottom: 2.25rem; }}
+    .section-title {{ font-size: 1.25rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; margin-bottom: 1rem; color: #0f172a; }}
     .card {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }}
     .meta {{ display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #555; margin-bottom: 0.4rem; }}
     .badge {{ background: #eef2ff; color: #1e40af; padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 600; }}
+    .badge-upcoming {{ background: #fef3c7; color: #92400e; }}
     h2 {{ font-size: 1.05rem; margin: 0.3rem 0 0.5rem; }}
     .summary {{ background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 0.6rem 0.85rem; border-radius: 4px; font-size: 0.95rem; margin: 0.5rem 0 0.75rem; color: #0f172a; }}
     .tally, .opposed {{ font-size: 0.9rem; margin: 0.25rem 0; }}
+    .empty {{ color: #64748b; font-style: italic; }}
   </style>
 </head>
 <body>
   <header>
     <h1>Vancouver City Council Tracker</h1>
     <p class="sub">Filtered public items from City of Vancouver Open Data with AI plain-language summaries &middot; Updated {updated_at}</p>
+    <nav class="nav">
+      <a href="#upcoming">Upcoming Decisions ({len(upcoming_items)})</a>
+      <a href="#voted">Already Voted On ({len(voted_items)})</a>
+    </nav>
   </header>
   <main>
-    {''.join(cards) if cards else '<p>No items recorded yet.</p>'}
+    <section id="upcoming">
+      <h2 class="section-title">Upcoming Decisions</h2>
+      {upcoming_cards if upcoming_cards else '<p class="empty">No upcoming council items currently scheduled in the feed.</p>'}
+    </section>
+    <section id="voted">
+      <h2 class="section-title">Already Voted On</h2>
+      {voted_cards if voted_cards else '<p class="empty">No voted items recorded yet.</p>'}
+    </section>
   </main>
 </body>
 </html>
@@ -250,8 +359,9 @@ def render_html(archive: dict[str, dict], out_path: str) -> None:
 
 def main() -> None:
     archive = load_archive(DATA_FILE)
-    records = fetch_recent_records(limit=100)
-    archive = update_archive(records, archive)
+    vote_rows = fetch_recent_votes(limit=100)
+    meeting_rows = fetch_upcoming_meetings(limit=30)
+    archive = update_archive(vote_rows, meeting_rows, archive)
     archive = generate_missing_summaries(archive, max_per_run=15)
     save_archive(DATA_FILE, archive)
     render_html(archive, OUTPUT_HTML)
