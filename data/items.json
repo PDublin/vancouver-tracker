@@ -251,5 +251,258 @@
       "abstained": [],
       "absent": []
     }
+  },
+  "2026-10-27::Council::1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue": {
+    "item_id": "2026-10-27::Council::1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue",
+    "meeting_date": "2026-10-27",
+    "meeting_type": "Council",
+    "agenda_description": "1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue",
+    "decision": "Carried Unanimously",
+    "votes": {
+      "in_favour": [
+        "Councillor L Dominato",
+        "Councillor R Bligh",
+        "Councillor S Orr",
+        "Mayor K Sim",
+        "Councillor S Kirby-Yung",
+        "Councillor B Montague",
+        "Councillor M Klassen",
+        "Councillor P Meiszner",
+        "Mayor P Fry",
+        "Councillor L Zhou",
+        "Councillor L Maloney"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-08-14::Special Council::1. Public Safety Plebiscite": {
+    "item_id": "2026-08-14::Special Council::1. Public Safety Plebiscite",
+    "meeting_date": "2026-08-14",
+    "meeting_type": "Special Council",
+    "agenda_description": "1. Public Safety Plebiscite",
+    "decision": "Carried",
+    "votes": {
+      "in_favour": [
+        "Mayor K Sim",
+        "Councillor S Kirby-Yung",
+        "Councillor L Dominato",
+        "Councillor B Montague",
+        "Councillor M Klassen",
+        "Councillor P Meiszner",
+        "Councillor L Zhou"
+      ],
+      "opposed": [
+        "Councillor L Maloney"
+      ],
+      "abstained": [],
+      "absent": [
+        "Mayor P Fry",
+        "Councillor S Orr",
+        "Councillor R Bligh"
+      ]
+    }
+  },
+  "2026-08-14::Special Council::1. Public Safety Plebiscite - Amendment": {
+    "item_id": "2026-08-14::Special Council::1. Public Safety Plebiscite - Amendment",
+    "meeting_date": "2026-08-14",
+    "meeting_type": "Special Council",
+    "agenda_description": "1. Public Safety Plebiscite - Amendment",
+    "decision": "Lost",
+    "votes": {
+      "in_favour": [
+        "Councillor L Maloney"
+      ],
+      "opposed": [
+        "Councillor S Kirby-Yung",
+        "Councillor M Klassen",
+        "Councillor B Montague",
+        "Councillor P Meiszner",
+        "Councillor L Zhou",
+        "Mayor K Sim",
+        "Councillor L Dominato"
+      ],
+      "abstained": [
+        "Councillor S Orr",
+        "Councillor R Bligh",
+        "Mayor P Fry"
+      ],
+      "absent": []
+    }
+  },
+  "2026-07-29::Council::NEW BUSINESS - Emancipation Day Motion": {
+    "item_id": "2026-07-29::Council::NEW BUSINESS - Emancipation Day Motion",
+    "meeting_date": "2026-07-29",
+    "meeting_type": "Council",
+    "agenda_description": "NEW BUSINESS - Emancipation Day Motion",
+    "decision": "Carried Unanimously",
+    "votes": {
+      "in_favour": [
+        "Councillor S Kirby-Yung",
+        "Councillor S Orr",
+        "Councillor L Maloney",
+        "Mayor K Sim",
+        "Mayor P Fry",
+        "Councillor M Klassen",
+        "Councillor P Meiszner",
+        "Councillor L Zhou",
+        "Councillor L Dominato",
+        "Councillor R Bligh"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": [
+        "Councillor B Montague"
+      ]
+    }
+  },
+  "2026-07-29::Council::21. CD-1 Rezoning: 5027-5053 Boundary Road": {
+    "item_id": "2026-07-29::Council::21. CD-1 Rezoning: 5027-5053 Boundary Road",
+    "meeting_date": "2026-07-29",
+    "meeting_type": "Council",
+    "agenda_description": "21. CD-1 Rezoning: 5027-5053 Boundary Road",
+    "decision": "Carried Unanimously",
+    "votes": {
+      "in_favour": [
+        "Councillor P Meiszner",
+        "Councillor L Zhou",
+        "Councillor L Maloney",
+        "Councillor M Klassen",
+        "Mayor K Sim",
+        "Councillor S Kirby-Yung",
+        "Councillor L Dominato"
+      ],
+      "opposed": [],
+      "abstained": [
+        "Councillor R Bligh",
+        "Councillor S Orr",
+        "Mayor P Fry"
+      ],
+      "absent": [
+        "Councillor B Montague"
+      ]
+    }
+  },
+  "2026-07-29::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Motion as Approved": {
+    "item_id": "2026-07-29::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Motion as Approved",
+    "meeting_date": "2026-07-29",
+    "meeting_type": "Council",
+    "agenda_description": "19. CD-1 Rezoning: 2345-2349 Main Street - Motion as Approved",
+    "decision": "Carried Unanimously",
+    "votes": {
+      "in_favour": [
+        "Councillor M Klassen",
+        "Mayor K Sim",
+        "Councillor S Kirby-Yung",
+        "Mayor P Fry",
+        "Councillor L Zhou",
+        "Councillor L Dominato",
+        "Councillor R Bligh",
+        "Councillor P Meiszner",
+        "Councillor S Orr",
+        "Councillor L Maloney"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": [
+        "Councillor B Montague"
+      ]
+    }
+  },
+  "2026-07-29::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Amendment": {
+    "item_id": "2026-07-29::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Amendment",
+    "meeting_date": "2026-07-29",
+    "meeting_type": "Council",
+    "agenda_description": "19. CD-1 Rezoning: 2345-2349 Main Street - Amendment",
+    "decision": "Carried",
+    "votes": {
+      "in_favour": [
+        "Mayor K Sim",
+        "Councillor S Kirby-Yung",
+        "Mayor P Fry",
+        "Councillor P Meiszner",
+        "Councillor S Orr",
+        "Councillor L Zhou",
+        "Councillor L Dominato",
+        "Councillor R Bligh",
+        "Councillor M Klassen"
+      ],
+      "opposed": [
+        "Councillor L Maloney"
+      ],
+      "abstained": [],
+      "absent": [
+        "Councillor B Montague"
+      ]
+    }
+  },
+  "2026-07-29::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Withdrawal Motion on the Main Motion": {
+    "item_id": "2026-07-29::Council::19. CD-1 Rezoning: 2345-2349 Main Street - Withdrawal Motion on the Main Motion",
+    "meeting_date": "2026-07-29",
+    "meeting_type": "Council",
+    "agenda_description": "19. CD-1 Rezoning: 2345-2349 Main Street - Withdrawal Motion on the Main Motion",
+    "decision": "Lost",
+    "votes": {
+      "in_favour": [
+        "Mayor P Fry",
+        "Councillor S Kirby-Yung",
+        "Councillor L Dominato",
+        "Councillor L Zhou",
+        "Mayor K Sim",
+        "Councillor R Bligh",
+        "Councillor P Meiszner"
+      ],
+      "opposed": [
+        "Councillor S Orr",
+        "Councillor L Maloney"
+      ],
+      "abstained": [],
+      "absent": [
+        "Councillor M Klassen",
+        "Councillor B Montague"
+      ]
+    }
+  },
+  "2026-07-29::Council::18. CD-1 Rezoning: 8427-8483 Cambie Street": {
+    "item_id": "2026-07-29::Council::18. CD-1 Rezoning: 8427-8483 Cambie Street",
+    "meeting_date": "2026-07-29",
+    "meeting_type": "Council",
+    "agenda_description": "18. CD-1 Rezoning: 8427-8483 Cambie Street",
+    "decision": "Carried Unanimously",
+    "votes": {
+      "in_favour": [
+        "Councillor S Kirby-Yung",
+        "Councillor L Dominato",
+        "Mayor P Fry",
+        "Councillor P Meiszner",
+        "Councillor R Bligh",
+        "Councillor B Montague",
+        "Councillor L Maloney",
+        "Councillor M Klassen",
+        "Councillor L Zhou",
+        "Councillor S Orr"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": [
+        "Mayor K Sim"
+      ]
+    }
+  },
+  "2026-07-29::Council::26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue": {
+    "item_id": "2026-07-29::Council::26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue",
+    "meeting_date": "2026-07-29",
+    "meeting_type": "Council",
+    "agenda_description": "26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue",
+    "decision": "Carried",
+    "votes": {
+      "in_favour": [
+        "Councillor L Dominato"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": []
+    }
   }
 }
