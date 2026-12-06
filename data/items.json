@@ -258,6 +258,7 @@
     "meeting_type": "Council",
     "agenda_description": "1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue",
     "decision": "Carried Unanimously",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Councillor L Dominato",
@@ -283,6 +284,7 @@
     "meeting_type": "Special Council",
     "agenda_description": "1. Public Safety Plebiscite",
     "decision": "Carried",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Mayor K Sim",
@@ -310,6 +312,7 @@
     "meeting_type": "Special Council",
     "agenda_description": "1. Public Safety Plebiscite - Amendment",
     "decision": "Lost",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Councillor L Maloney"
@@ -337,6 +340,7 @@
     "meeting_type": "Council",
     "agenda_description": "NEW BUSINESS - Emancipation Day Motion",
     "decision": "Carried Unanimously",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Councillor S Kirby-Yung",
@@ -363,6 +367,7 @@
     "meeting_type": "Council",
     "agenda_description": "21. CD-1 Rezoning: 5027-5053 Boundary Road",
     "decision": "Carried Unanimously",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Councillor P Meiszner",
@@ -390,6 +395,7 @@
     "meeting_type": "Council",
     "agenda_description": "19. CD-1 Rezoning: 2345-2349 Main Street - Motion as Approved",
     "decision": "Carried Unanimously",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Councillor M Klassen",
@@ -416,6 +422,7 @@
     "meeting_type": "Council",
     "agenda_description": "19. CD-1 Rezoning: 2345-2349 Main Street - Amendment",
     "decision": "Carried",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Mayor K Sim",
@@ -443,6 +450,7 @@
     "meeting_type": "Council",
     "agenda_description": "19. CD-1 Rezoning: 2345-2349 Main Street - Withdrawal Motion on the Main Motion",
     "decision": "Lost",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Mayor P Fry",
@@ -470,6 +478,7 @@
     "meeting_type": "Council",
     "agenda_description": "18. CD-1 Rezoning: 8427-8483 Cambie Street",
     "decision": "Carried Unanimously",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Councillor S Kirby-Yung",
@@ -496,6 +505,7 @@
     "meeting_type": "Council",
     "agenda_description": "26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue",
     "decision": "Carried",
+    "summary": "",
     "votes": {
       "in_favour": [
         "Councillor L Dominato"
