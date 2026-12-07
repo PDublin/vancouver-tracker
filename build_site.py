@@ -30,15 +30,9 @@ NOISE_PATTERNS = [
 ]
 NOISE_REGEX = re.compile("|".join(NOISE_PATTERNS), re.IGNORECASE)
 
-IN_PROGRESS_KEYWORDS = (
-    "refer",
-    "referred",
-    "defer",
-    "deferred",
-    "tabled",
-    "pending",
-    "postpone",
-    "postponed",
+IN_PROGRESS_REGEX = re.compile(
+    r"\b(refer(red|ral)?|defer(red)?|tabled|pending|postpone(d)?|report back|staff to report|to public hearing)\b",
+    re.IGNORECASE,
 )
 
 
@@ -61,15 +55,25 @@ def is_routine_noise(title: str) -> bool:
     return bool(NOISE_REGEX.search(title))
 
 
-def fetch_recent_votes(limit: int = 100) -> list[dict]:
+def fetch_recent_votes(total_rows: int = 500) -> list[dict]:
     headers = {"User-Agent": "VancouverCouncilTracker/1.0"}
-    params = {
-        "limit": limit,
-        "order_by": "vote_start_date_time DESC",
-    }
-    response = requests.get(VOTING_API_URL, params=params, headers=headers, timeout=20)
-    response.raise_for_status()
-    return response.json().get("results", [])
+    all_rows = []
+    batch_size = 100
+
+    for offset in range(0, total_rows, batch_size):
+        params = {
+            "limit": batch_size,
+            "offset": offset,
+            "order_by": "vote_start_date_time DESC",
+        }
+        response = requests.get(VOTING_API_URL, params=params, headers=headers, timeout=20)
+        response.raise_for_status()
+        batch = response.json().get("results", [])
+        if not batch:
+            break
+        all_rows.extend(batch)
+
+    return all_rows
 
 
 def update_archive(vote_rows: list[dict], archive: dict[str, dict]) -> dict[str, dict]:
@@ -133,12 +137,12 @@ def update_archive(vote_rows: list[dict], archive: dict[str, dict]) -> dict[str,
 
 
 def is_in_progress(item: dict) -> bool:
-    decision = (item.get("decision") or "").strip().lower()
-    title = (item.get("agenda_description") or "").strip().lower()
-    return any(k in decision or k in title for k in IN_PROGRESS_KEYWORDS)
+    decision = item.get("decision") or ""
+    title = item.get("agenda_description") or ""
+    return bool(IN_PROGRESS_REGEX.search(decision) or IN_PROGRESS_REGEX.search(title))
 
 
-def generate_missing_summaries(archive: dict[str, dict], max_per_run: int = 15) -> dict[str, dict]:
+def generate_missing_summaries(archive: dict[str, dict], max_per_run: int = 25) -> dict[str, dict]:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         print("GEMINI_API_KEY not set; skipping summary generation.")
@@ -290,9 +294,9 @@ def render_html(archive: dict[str, dict], out_path: str) -> None:
 
 def main() -> None:
     archive = load_archive(DATA_FILE)
-    vote_rows = fetch_recent_votes(limit=100)
+    vote_rows = fetch_recent_votes(total_rows=500)
     archive = update_archive(vote_rows, archive)
-    archive = generate_missing_summaries(archive, max_per_run=15)
+    archive = generate_missing_summaries(archive, max_per_run=25)
     save_archive(DATA_FILE, archive)
     render_html(archive, OUTPUT_HTML)
 
