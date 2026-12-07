@@ -45,23 +45,14 @@ jobs:
       - name: Commit updated data archive
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/items.json
-          if ! git diff --staged --quiet; then
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
             git commit -m "chore: update council voting archive"
-            if ! git pull --rebase origin main; then
-              git rebase --abort
-              git fetch origin main
-              git reset --hard origin/main
-              python build_site.py
-              git add data/items.json
-              if ! git diff --staged --quiet; then
-                git commit -m "chore: update council voting archive"
-              fi
-            fi
-            git push
           fi
-
+          git pull --rebase --autostash origin main
+          git push origin main
+          
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
