@@ -1,30 +1,4 @@
 {
-  "unknown-date::Council::1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue": {
-    "item_id": "unknown-date::Council::1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue",
-    "meeting_date": "unknown-date",
-    "meeting_type": "Council",
-    "agenda_description": "1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue",
-    "decision": "Carried Unanimously",
-    "votes": {
-      "in_favour": [
-        "Councillor L Dominato",
-        "Councillor R Bligh",
-        "Councillor S Orr",
-        "Mayor K Sim",
-        "Councillor S Kirby-Yung",
-        "Councillor B Montague",
-        "Councillor M Klassen",
-        "Councillor P Meiszner",
-        "Mayor P Fry",
-        "Councillor L Zhou",
-        "Councillor L Maloney"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": []
-    },
-    "summary": "Vancouver City Council unanimously approved the cancellation of the 2025 tax sale for the property located at 1208 - 1575 West 10th Avenue. This decision directly affects the specific property and owner associated with that address."
-  },
   "unknown-date::Special Council::1. Public Safety Plebiscite": {
     "item_id": "unknown-date::Special Council::1. Public Safety Plebiscite",
     "meeting_date": "unknown-date",
@@ -80,33 +54,6 @@
       "absent": []
     },
     "summary": "City Council considered and defeated a proposed amendment regarding a public safety plebiscite during a special meeting. The decision affects all Vancouver residents within the city's jurisdiction."
-  },
-  "unknown-date::Council::NEW BUSINESS - Emancipation Day Motion": {
-    "item_id": "unknown-date::Council::NEW BUSINESS - Emancipation Day Motion",
-    "meeting_date": "unknown-date",
-    "meeting_type": "Council",
-    "agenda_description": "NEW BUSINESS - Emancipation Day Motion",
-    "decision": "Carried Unanimously",
-    "votes": {
-      "in_favour": [
-        "Councillor S Kirby-Yung",
-        "Councillor S Orr",
-        "Councillor L Maloney",
-        "Mayor K Sim",
-        "Mayor P Fry",
-        "Councillor M Klassen",
-        "Councillor P Meiszner",
-        "Councillor L Zhou",
-        "Councillor L Dominato",
-        "Councillor R Bligh"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": [
-        "Councillor B Montague"
-      ]
-    },
-    "summary": "City Council unanimously approved a new business motion to recognize and observe Emancipation Day in Vancouver. The decision applies city-wide and affects all local residents."
   },
   "unknown-date::Council::21. CD-1 Rezoning: 5027-5053 Boundary Road": {
     "item_id": "unknown-date::Council::21. CD-1 Rezoning: 5027-5053 Boundary Road",
@@ -246,48 +193,6 @@
     },
     "summary": "Vancouver City Council unanimously approved a rezoning application for the properties located at 8427 to 8483 Cambie Street. This decision directly affects the specified area along Cambie Street by changing its Comprehensive Development (CD-1) zoning."
   },
-  "unknown-date::Council::26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue": {
-    "item_id": "unknown-date::Council::26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue",
-    "meeting_date": "unknown-date",
-    "meeting_type": "Council",
-    "agenda_description": "26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue",
-    "decision": "Carried",
-    "votes": {
-      "in_favour": [
-        "Councillor L Dominato"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": []
-    },
-    "summary": "City Council approved closing and exchanging portions of the public road next to 961 West 19th Avenue. This decision directly affects the area and property immediately adjacent to 961 West 19th Avenue."
-  },
-  "2026-10-27::Council::1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue": {
-    "item_id": "2026-10-27::Council::1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue",
-    "meeting_date": "2026-10-27",
-    "meeting_type": "Council",
-    "agenda_description": "1. Cancellation of 2025 Tax Sale of 1208 - 1575 West 10th Avenue",
-    "decision": "Carried Unanimously",
-    "summary": "City Council unanimously approved the cancellation of the 2025 tax sale for the property located at 1208 - 1575 West 10th Avenue. This decision directly affects the owner and tax status of that specific property.",
-    "votes": {
-      "in_favour": [
-        "Councillor L Dominato",
-        "Councillor R Bligh",
-        "Councillor S Orr",
-        "Mayor K Sim",
-        "Councillor S Kirby-Yung",
-        "Councillor B Montague",
-        "Councillor M Klassen",
-        "Councillor P Meiszner",
-        "Mayor P Fry",
-        "Councillor L Zhou",
-        "Councillor L Maloney"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": []
-    }
-  },
   "2026-08-14::Special Council::1. Public Safety Plebiscite": {
     "item_id": "2026-08-14::Special Council::1. Public Safety Plebiscite",
     "meeting_date": "2026-08-14",
@@ -342,33 +247,6 @@
         "Mayor P Fry"
       ],
       "absent": []
-    }
-  },
-  "2026-07-29::Council::NEW BUSINESS - Emancipation Day Motion": {
-    "item_id": "2026-07-29::Council::NEW BUSINESS - Emancipation Day Motion",
-    "meeting_date": "2026-07-29",
-    "meeting_type": "Council",
-    "agenda_description": "NEW BUSINESS - Emancipation Day Motion",
-    "decision": "Carried Unanimously",
-    "summary": "City Council unanimously approved a motion regarding Emancipation Day as new business. The decision applies generally to the city.",
-    "votes": {
-      "in_favour": [
-        "Councillor S Kirby-Yung",
-        "Councillor S Orr",
-        "Councillor L Maloney",
-        "Mayor K Sim",
-        "Mayor P Fry",
-        "Councillor M Klassen",
-        "Councillor P Meiszner",
-        "Councillor L Zhou",
-        "Councillor L Dominato",
-        "Councillor R Bligh"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": [
-        "Councillor B Montague"
-      ]
     }
   },
   "2026-07-29::Council::21. CD-1 Rezoning: 5027-5053 Boundary Road": {
@@ -503,34 +381,6 @@
         "Councillor S Orr"
       ],
       "opposed": [],
-      "abstained": [],
-      "absent": [
-        "Mayor K Sim"
-      ]
-    }
-  },
-  "2026-07-29::Council::26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue": {
-    "item_id": "2026-07-29::Council::26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue",
-    "meeting_date": "2026-07-29",
-    "meeting_type": "Council",
-    "agenda_description": "26. Closure and Exchange of Portions of Road Adjacent to 961 West 19th Avenue",
-    "decision": "Carried",
-    "summary": "City Council approved closing and exchanging portions of the road next to 961 West 19th Avenue. This decision directly affects the property and adjacent roadway at that location.",
-    "votes": {
-      "in_favour": [
-        "Councillor L Dominato",
-        "Councillor M Klassen",
-        "Councillor R Bligh",
-        "Councillor B Montague",
-        "Councillor L Maloney",
-        "Councillor S Kirby-Yung",
-        "Mayor P Fry",
-        "Councillor P Meiszner",
-        "Councillor L Zhou"
-      ],
-      "opposed": [
-        "Councillor S Orr"
-      ],
       "abstained": [],
       "absent": [
         "Mayor K Sim"
@@ -694,59 +544,6 @@
       "absent": []
     }
   },
-  "2026-07-28::Public Hearing::Item 2. Modification to Conditions of Approval and By-law Enactment for 450-496 Prior Street, 550 Malkin Avenue, 1002 St": {
-    "item_id": "2026-07-28::Public Hearing::Item 2. Modification to Conditions of Approval and By-law Enactment for 450-496 Prior Street, 550 Malkin Avenue, 1002 St",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Public Hearing",
-    "agenda_description": "Item 2. Modification to Conditions of Approval and By-law Enactment for 450-496 Prior Street, 550 Malkin Avenue, 1002 Station Street and 1050 Gore Ave - Amendment",
-    "decision": "Carried Unanimously",
-    "summary": "City Council unanimously approved changes to the conditions of approval and enacted a by-law for properties located at 450-496 Prior Street, 550 Malkin Avenue, 1002 Station Street, and 1050 Gore Avenue. This decision directly affects these specific addresses and their development plans.",
-    "votes": {
-      "in_favour": [
-        "Mayor K Sim",
-        "Mayor P Fry",
-        "Councillor L Maloney",
-        "Councillor R Bligh",
-        "Councillor P Meiszner",
-        "Councillor L Dominato",
-        "Councillor B Montague",
-        "Councillor M Klassen",
-        "Councillor L Zhou",
-        "Councillor S Orr"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": [
-        "Councillor S Kirby-Yung"
-      ]
-    }
-  },
-  "2026-07-28::Council::24. 1905 Ogden Avenue: New Lease Agreement for the Vancouver Maritime Museum, and Sublease Agreement for the Operation o": {
-    "item_id": "2026-07-28::Council::24. 1905 Ogden Avenue: New Lease Agreement for the Vancouver Maritime Museum, and Sublease Agreement for the Operation o",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "24. 1905 Ogden Avenue: New Lease Agreement for the Vancouver Maritime Museum, and Sublease Agreement for the Operation of a Floating Barge",
-    "decision": "Carried Unanimously",
-    "summary": "Vancouver City Council unanimously approved a new lease agreement for the Vancouver Maritime Museum and a sublease agreement to operate a floating barge at 1905 Ogden Avenue. This decision directly affects the Vancouver Maritime Museum and the specified floating barge property located at that address.",
-    "votes": {
-      "in_favour": [
-        "Councillor S Kirby-Yung",
-        "Mayor P Fry",
-        "Councillor B Montague",
-        "Councillor P Meiszner",
-        "Mayor K Sim",
-        "Councillor L Zhou",
-        "Councillor S Orr",
-        "Councillor L Maloney",
-        "Councillor L Dominato",
-        "Councillor R Bligh",
-        "Councillor M Klassen"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": []
-    }
-  },
   "2026-07-28::Council::23. CD-1 Rezoning 1438-1444 Alberni Street, 711 Broughton Street and 740 Nicola Street": {
     "item_id": "2026-07-28::Council::23. CD-1 Rezoning 1438-1444 Alberni Street, 711 Broughton Street and 740 Nicola Street",
     "meeting_date": "2026-07-28",
@@ -903,139 +700,6 @@
       "absent": []
     }
   },
-  "2026-07-28::Council::11. Miscellaneous Amendments Concerning Various CD-1 By-laws": {
-    "item_id": "2026-07-28::Council::11. Miscellaneous Amendments Concerning Various CD-1 By-laws",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "11. Miscellaneous Amendments Concerning Various CD-1 By-laws",
-    "decision": "Carried Unanimously",
-    "summary": "City Council unanimously approved housekeeping changes to various Comprehensive Development (CD-1) zoning by-laws across the city. This proposal updates minor regulations and details within these specific CD-1 zones, directly affecting residents and properties located within those designated areas.",
-    "votes": {
-      "in_favour": [
-        "Councillor P Meiszner",
-        "Councillor L Zhou",
-        "Councillor S Orr",
-        "Councillor S Kirby-Yung",
-        "Councillor L Dominato",
-        "Councillor R Bligh",
-        "Mayor P Fry",
-        "Councillor B Montague",
-        "Councillor M Klassen",
-        "Councillor L Maloney",
-        "Mayor K Sim"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": []
-    }
-  },
-  "2026-07-28::Council::10. 2026 UBCM Conference - Sponsorship of Programming": {
-    "item_id": "2026-07-28::Council::10. 2026 UBCM Conference - Sponsorship of Programming",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "10. 2026 UBCM Conference - Sponsorship of Programming",
-    "decision": "Carried Unanimously",
-    "summary": "Vancouver City Council unanimously agreed to sponsor programming for the 2026 UBCM Conference, though the provided text doesn't specify what changes or which neighbourhoods are affected.",
-    "votes": {
-      "in_favour": [
-        "Mayor K Sim",
-        "Councillor R Bligh",
-        "Mayor P Fry",
-        "Councillor B Montague",
-        "Councillor P Meiszner",
-        "Councillor L Maloney",
-        "Councillor S Kirby-Yung",
-        "Councillor M Klassen",
-        "Councillor L Zhou",
-        "Councillor L Dominato",
-        "Councillor S Orr"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": []
-    }
-  },
-  "2026-07-28::Council::9. Auditor General Committee Recommendations Transmittal Report": {
-    "item_id": "2026-07-28::Council::9. Auditor General Committee Recommendations Transmittal Report",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "9. Auditor General Committee Recommendations Transmittal Report",
-    "decision": "Carried Unanimously",
-    "summary": "City Council unanimously approved the recommendations from the Auditor General Committee. This decision applies broadly to the city's overall operations and governance.",
-    "votes": {
-      "in_favour": [
-        "Mayor P Fry",
-        "Councillor M Klassen",
-        "Councillor S Orr",
-        "Councillor S Kirby-Yung",
-        "Councillor L Dominato",
-        "Councillor R Bligh",
-        "Councillor B Montague",
-        "Councillor P Meiszner",
-        "Councillor L Maloney",
-        "Mayor K Sim",
-        "Councillor L Zhou"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": []
-    }
-  },
-  "2026-07-28::Council::8. 2027 Business Licence, Vehicles for Hire, Animal Control Fees": {
-    "item_id": "2026-07-28::Council::8. 2027 Business Licence, Vehicles for Hire, Animal Control Fees",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "8. 2027 Business Licence, Vehicles for Hire, Animal Control Fees",
-    "decision": "Carried Unanimously",
-    "summary": "Vancouver City Council unanimously approved updated fees for 2027 covering business licences, vehicles for hire, and animal control. This decision directly impacts local business owners, vehicle-for-hire operators, and pet owners across the city.",
-    "votes": {
-      "in_favour": [
-        "Mayor K Sim",
-        "Councillor R Bligh",
-        "Councillor B Montague",
-        "Councillor P Meiszner",
-        "Councillor L Dominato",
-        "Councillor L Zhou",
-        "Councillor S Orr",
-        "Mayor P Fry",
-        "Councillor M Klassen",
-        "Councillor L Maloney"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": [
-        "Councillor S Kirby-Yung"
-      ]
-    }
-  },
-  "2026-07-28::Council::8. 2027 Business Licence, Vehicles for Hire, Animal Control Fees - Amendment": {
-    "item_id": "2026-07-28::Council::8. 2027 Business Licence, Vehicles for Hire, Animal Control Fees - Amendment",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "8. 2027 Business Licence, Vehicles for Hire, Animal Control Fees - Amendment",
-    "decision": "Carried Unanimously",
-    "summary": "City Council unanimously approved amendments to the fees for business licences, vehicles for hire, and animal control for the year 2027. This decision affects businesses, vehicle-for-hire operators, and pet owners throughout Vancouver.",
-    "votes": {
-      "in_favour": [
-        "Councillor R Bligh",
-        "Councillor L Zhou",
-        "Mayor K Sim",
-        "Councillor L Dominato",
-        "Mayor P Fry",
-        "Councillor B Montague",
-        "Councillor M Klassen",
-        "Councillor P Meiszner",
-        "Councillor L Maloney"
-      ],
-      "opposed": [],
-      "abstained": [
-        "Councillor S Orr"
-      ],
-      "absent": [
-        "Councillor S Kirby-Yung"
-      ]
-    }
-  },
   "2026-07-28::Council::7. Miscellaneous Amendments Concerning Various Housing Rezoning Conditions and Housing Agreements": {
     "item_id": "2026-07-28::Council::7. Miscellaneous Amendments Concerning Various Housing Rezoning Conditions and Housing Agreements",
     "meeting_date": "2026-07-28",
@@ -1090,33 +754,6 @@
       ]
     }
   },
-  "2026-07-28::Council::4. Short-Term Below Market Lease and Grant to Northern Way Housing Co-operative at 675 East 5th Avenue": {
-    "item_id": "2026-07-28::Council::4. Short-Term Below Market Lease and Grant to Northern Way Housing Co-operative at 675 East 5th Avenue",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "4. Short-Term Below Market Lease and Grant to Northern Way Housing Co-operative at 675 East 5th Avenue",
-    "decision": "Carried Unanimously",
-    "summary": "City Council unanimously approved a short-term below-market lease and a grant for the Northern Way Housing Co-operative located at 675 East 5th Avenue. This decision directly affects the housing co-operative and the residents living at that specific property.",
-    "votes": {
-      "in_favour": [
-        "Mayor P Fry",
-        "Councillor S Orr",
-        "Mayor K Sim",
-        "Councillor R Bligh",
-        "Councillor B Montague",
-        "Councillor P Meiszner",
-        "Councillor L Zhou",
-        "Councillor L Dominato",
-        "Councillor M Klassen",
-        "Councillor L Maloney"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": [
-        "Councillor S Kirby-Yung"
-      ]
-    }
-  },
   "2026-07-28::Council::3. Below Market Lease Extension to Affordable Housing Societies for The Street Homes": {
     "item_id": "2026-07-28::Council::3. Below Market Lease Extension to Affordable Housing Societies for The Street Homes",
     "meeting_date": "2026-07-28",
@@ -1135,89 +772,6 @@
         "Councillor L Zhou",
         "Councillor L Dominato",
         "Mayor P Fry",
-        "Councillor P Meiszner"
-      ],
-      "opposed": [],
-      "abstained": [],
-      "absent": [
-        "Councillor S Kirby-Yung"
-      ]
-    }
-  },
-  "2026-07-28::Council::2. City-wide Design and Development Guidelines and Related Actions": {
-    "item_id": "2026-07-28::Council::2. City-wide Design and Development Guidelines and Related Actions",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "2. City-wide Design and Development Guidelines and Related Actions",
-    "decision": "Carried Unanimously",
-    "summary": "City Council unanimously approved new city-wide design and development guidelines along with related actions. This decision affects development projects and areas across the entire city of Vancouver.",
-    "votes": {
-      "in_favour": [
-        "Mayor K Sim",
-        "Councillor B Montague",
-        "Councillor P Meiszner",
-        "Councillor L Maloney",
-        "Councillor L Dominato",
-        "Councillor R Bligh",
-        "Councillor L Zhou",
-        "Mayor P Fry",
-        "Councillor M Klassen"
-      ],
-      "opposed": [],
-      "abstained": [
-        "Councillor S Orr"
-      ],
-      "absent": [
-        "Councillor S Kirby-Yung"
-      ]
-    }
-  },
-  "2026-07-28::Council::2. City-wide Design and Development Guidelines and Related Actions - Waive Staff Presentation": {
-    "item_id": "2026-07-28::Council::2. City-wide Design and Development Guidelines and Related Actions - Waive Staff Presentation",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "2. City-wide Design and Development Guidelines and Related Actions - Waive Staff Presentation",
-    "decision": "Carried",
-    "summary": "City-wide design and development guidelines will now be updated across Vancouver without needing a staff presentation first. This decision affects the entire city and all local neighbourhoods.",
-    "votes": {
-      "in_favour": [
-        "Mayor K Sim",
-        "Councillor L Dominato",
-        "Councillor B Montague",
-        "Councillor M Klassen",
-        "Councillor P Meiszner",
-        "Councillor L Zhou"
-      ],
-      "opposed": [
-        "Councillor R Bligh",
-        "Mayor P Fry",
-        "Councillor L Maloney",
-        "Councillor S Orr"
-      ],
-      "abstained": [],
-      "absent": [
-        "Councillor S Kirby-Yung"
-      ]
-    }
-  },
-  "2026-07-28::Council::1. Updating Apartment Regulations": {
-    "item_id": "2026-07-28::Council::1. Updating Apartment Regulations",
-    "meeting_date": "2026-07-28",
-    "meeting_type": "Council",
-    "agenda_description": "1. Updating Apartment Regulations",
-    "decision": "Carried Unanimously",
-    "summary": "Based on the very limited text provided, City Council unanimously approved an update to apartment regulations, though specific neighbourhood impacts and details were not included in the excerpt.",
-    "votes": {
-      "in_favour": [
-        "Mayor K Sim",
-        "Councillor B Montague",
-        "Councillor M Klassen",
-        "Councillor S Orr",
-        "Mayor P Fry",
-        "Councillor L Zhou",
-        "Councillor L Maloney",
-        "Councillor L Dominato",
-        "Councillor R Bligh",
         "Councillor P Meiszner"
       ],
       "opposed": [],
