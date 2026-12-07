@@ -64,6 +64,14 @@ def is_interesting_proposal(title: str) -> bool:
     return bool(POLICY_TOPIC_REGEX.search(title))
 
 
+def prune_archive(archive: dict[str, dict]) -> dict[str, dict]:
+    return {
+        item_id: item
+        for item_id, item in archive.items()
+        if is_interesting_proposal(item.get("agenda_description", ""))
+    }
+
+
 def fetch_recent_votes(total_rows: int = 500) -> list[dict]:
     headers = {"User-Agent": "VancouverCouncilTracker/1.0"}
     all_rows = []
@@ -326,7 +334,12 @@ def render_html(featured: list[dict], archive: dict[str, dict], out_path: str) -
 
 def main() -> None:
     featured = load_json(FEATURED_FILE, [])
-    archive = load_json(DATA_FILE, {})
+    raw_archive = load_json(DATA_FILE, {})
+    archive = prune_archive(raw_archive)
+    removed_count = len(raw_archive) - len(archive)
+    if removed_count:
+        print(f"Pruned {removed_count} older non-policy item(s) from archive.")
+
     vote_rows = fetch_recent_votes(total_rows=500)
     archive = update_archive(vote_rows, archive)
     featured, archive = generate_missing_summaries(featured, archive, max_per_run=20)
