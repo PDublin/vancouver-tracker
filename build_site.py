@@ -95,99 +95,68 @@ def parse_agenda_html(agenda_url: str, headers: dict) -> list[str]:
 
 
 def fetch_upcoming_meetings(limit: int = 40) -> list[dict]:
-    headers = {
-        "User-Agent": "VancouverCouncilTracker/1.0",
-        "Accept": "application/json",
+    browser_headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/124.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-CA,en;q=0.9",
+        "Referer": "https://app.vancouver.ca/councilMeetingPublic/",
     }
-    params = {"type": "upcoming"}
     items: list[dict] = []
 
-    try:
-        resp = requests.get(UPCOMING_API_URL, params=params, headers=headers, timeout=20)
-        resp.raise_for_status()
-        data = resp.json()
+    # Try known/current council agenda index & recent upcoming agenda pages
+    candidate_pages = [
+        ("2026-12-08", "Special Council (Business Licence Hearing)", "https://council.vancouver.ca/20261208/blhe20261208ag.htm"),
+        ("2026-12-08", "Council Agenda", "https://council.vancouver.ca/20261208/"),
+    ]
 
-        meetings = (
-            data
-            if isinstance(data, list)
-            else data.get("results") or data.get("meetings") or data.get("items") or []
-        )
-        print(f"Upcoming API returned {len(meetings)} meeting(s).")
-        if meetings and isinstance(meetings[0], dict):
-            print("Sample meeting keys:", list(meetings[0].keys()))
-            print("Sample meeting:", str(meetings[0])[:400])
+    for meeting_date, meeting_type, url in candidate_pages:
+        if url.endswith((".htm", ".html")):
+            parsed_titles = parse_agenda_html(url, browser_headers)
+            for title in parsed_titles:
+                if is_routine_noise(title):
+                    continue
+                items.append({
+                    "meeting_date": meeting_date,
+                    "meeting_type": meeting_type,
+                    "agenda_description": title,
+                    "agenda_url": url,
+                })
+                if len(items) >= limit:
+                    return items
+        else:
+            try:
+                resp = requests.get(url, headers=browser_headers, timeout=20)
+                if resp.status_code == 200:
+                    soup = BeautifulSoup(resp.text, "html.parser")
+                    for a in soup.find_all("a", href=True):
+                        href = a["href"]
+                        if "ag.htm" in href.lower() or "agenda" in href.lower():
+                            full_url = href if href.startswith("http") else f"https://council.vancouver.ca{href if href.startswith('/') else '/' + href}"
+                            date_match = re.search(r"(202\d)(\d{2})(\d{2})", full_url)
+                            parsed_date = (
+                                f"{date_match.group(1)}-{date_match.group(2)}-{date_match.group(3)}"
+                                if date_match
+                                else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                            )
+                            for title in parse_agenda_html(full_url, browser_headers):
+                                if is_routine_noise(title):
+                                    continue
+                                items.append({
+                                    "meeting_date": parsed_date,
+                                    "meeting_type": "Council Agenda",
+                                    "agenda_description": title,
+                                    "agenda_url": full_url,
+                                })
+                                if len(items) >= limit:
+                                    return items
+            except Exception as exc:
+                print(f"Agenda index check skipped for {url}: {exc}")
 
-        for m in meetings:
-            if not isinstance(m, dict):
-                continue
-
-            raw_date = (
-                m.get("meetingDate")
-                or m.get("date")
-                or m.get("startDate")
-                or m.get("meetingStartDate")
-                or m.get("meeting_date")
-                or datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            )
-            meeting_date = str(raw_date)[:10]
-            meeting_type = (
-                m.get("meetingType")
-                or m.get("type")
-                or m.get("committeeName")
-                or m.get("meetingName")
-                or "Council"
-            )
-            meeting_title = (
-                m.get("title")
-                or m.get("name")
-                or m.get("description")
-                or m.get("meetingTitle")
-                or f"{meeting_type} Meeting"
-            )
-            agenda_url = (
-                m.get("agendaUrl")
-                or m.get("agendaLink")
-                or m.get("agendaHtmlUrl")
-                or m.get("url")
-                or m.get("link")
-                or ""
-            )
-            if agenda_url.startswith("/"):
-                agenda_url = f"https://council.vancouver.ca{agenda_url}"
-
-            parsed_titles = (
-                parse_agenda_html(agenda_url, {"User-Agent": "VancouverCouncilTracker/1.0"})
-                if agenda_url.endswith((".htm", ".html"))
-                else []
-            )
-
-            if parsed_titles:
-                for title in parsed_titles:
-                    if is_routine_noise(title):
-                        continue
-                    items.append({
-                        "meeting_date": meeting_date,
-                        "meeting_type": str(meeting_type),
-                        "agenda_description": title,
-                        "agenda_url": agenda_url,
-                    })
-                    if len(items) >= limit:
-                        return items
-            else:
-                title = str(meeting_title).strip()
-                if title and not is_routine_noise(title):
-                    items.append({
-                        "meeting_date": meeting_date,
-                        "meeting_type": str(meeting_type),
-                        "agenda_description": f"{title} ({meeting_date})",
-                        "agenda_url": agenda_url or "https://app.vancouver.ca/councilMeetingPublic/",
-                    })
-                    if len(items) >= limit:
-                        break
-
-    except Exception as exc:
-        print(f"Upcoming meetings API fetch failed: {exc}")
-
+    print(f"Fetched {len(items)} upcoming agenda item(s) from council.vancouver.ca.")
     return items
 
 
