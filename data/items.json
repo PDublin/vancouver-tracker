@@ -661,13 +661,7 @@
         "Councillor P Meiszner",
         "Councillor L Zhou",
         "Mayor K Sim",
-        "Councillor L Dominato",
-        "Mayor P Fry",
-        "Councillor M Klassen",
-        "Councillor R Bligh",
-        "Councillor B Montague",
-        "Councillor S Orr",
-        "Councillor L Maloney"
+        "Councillor L Dominato"
       ],
       "opposed": [],
       "abstained": [],
@@ -905,6 +899,66 @@
         "Councillor R Bligh"
       ],
       "absent": []
+    }
+  },
+  "2026-12-02::Policy & Strategic Priorities::Motion 3. Tripling the Empty Homes Tax and Strengthening Protections": {
+    "item_id": "2026-12-02::Policy & Strategic Priorities::Motion 3. Tripling the Empty Homes Tax and Strengthening Protections",
+    "meeting_date": "2026-12-02",
+    "meeting_type": "Policy & Strategic Priorities",
+    "agenda_description": "Motion 3. Tripling the Empty Homes Tax and Strengthening Protections",
+    "decision": "Lost",
+    "summary": "The City of Vancouver is considering tripling the Empty Homes Tax and strengthening renter protections city-wide. This policy proposal aims to impact empty property owners and renters across Vancouver by incentivizing occupancy and increasing tenant safeguards.",
+    "votes": {
+      "in_favour": [
+        "Mayor P Fry",
+        "Councillor L Maloney",
+        "Councillor B Burns",
+        "Councillor A Reilly",
+        "Councillor M Klassen",
+        "Councillor C Dumont"
+      ],
+      "opposed": [
+        "Councillor S Orr",
+        "Councillor D Singh",
+        "Councillor C Leslie",
+        "Councillor S Yi-Kieran",
+        "Councillor L Maloney",
+        "Mayor P Fry",
+        "Councillor C Dumont",
+        "Councillor B Burns",
+        "Councillor A Reilly"
+      ],
+      "abstained": [],
+      "absent": [
+        "Councillor S Smith"
+      ]
+    }
+  },
+  "2026-12-01::Council::Provincial Housing Targets Order - Progress Report - October 1, 2025 â€“ September 30, 2026": {
+    "item_id": "2026-12-01::Council::Provincial Housing Targets Order - Progress Report - October 1, 2025 â€“ September 30, 2026",
+    "meeting_date": "2026-12-01",
+    "meeting_type": "Council",
+    "agenda_description": "Provincial Housing Targets Order - Progress Report - October 1, 2025 â€“ September 30, 2026",
+    "decision": "Carried Unanimously",
+    "summary": "Based on the provided text, no specific neighborhood changes or details about the proposal are mentioned other than it being a unanimously carried progress report concerning a provincial housing targets order.",
+    "votes": {
+      "in_favour": [
+        "Councillor A Reilly",
+        "Councillor D Singh",
+        "Councillor B Burns",
+        "Councillor M Klassen",
+        "Councillor S Orr",
+        "Councillor L Maloney",
+        "Councillor C Leslie",
+        "Mayor P Fry",
+        "Councillor C Dumont",
+        "Councillor S Yi-Kieran"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": [
+        "Councillor S Smith"
+      ]
     }
   }
 }
