@@ -906,32 +906,20 @@
     "meeting_date": "2026-12-02",
     "meeting_type": "Policy & Strategic Priorities",
     "agenda_description": "Motion 3. Tripling the Empty Homes Tax and Strengthening Protections",
-    "decision": "Lost",
+    "decision": "Carried",
     "summary": "The City of Vancouver is considering tripling the Empty Homes Tax and strengthening renter protections city-wide. This policy proposal aims to impact empty property owners and renters across Vancouver by incentivizing occupancy and increasing tenant safeguards.",
     "votes": {
       "in_favour": [
         "Mayor P Fry",
         "Councillor L Maloney",
-        "Councillor B Burns",
-        "Councillor A Reilly",
-        "Councillor M Klassen",
-        "Councillor C Dumont"
+        "Councillor B Burns"
       ],
       "opposed": [
         "Councillor S Orr",
-        "Councillor D Singh",
-        "Councillor C Leslie",
-        "Councillor S Yi-Kieran",
-        "Councillor L Maloney",
-        "Mayor P Fry",
-        "Councillor C Dumont",
-        "Councillor B Burns",
-        "Councillor A Reilly"
+        "Councillor D Singh"
       ],
       "abstained": [],
-      "absent": [
-        "Councillor S Smith"
-      ]
+      "absent": []
     }
   },
   "2026-12-01::Council::Provincial Housing Targets Order - Progress Report - October 1, 2025 â€“ September 30, 2026": {
@@ -959,6 +947,359 @@
       "absent": [
         "Councillor S Smith"
       ]
+    }
+  },
+  "2026-12-16::City Finance & Services::Motion 5. Preserving Affordable Housing and Preventing Tenant Displacement Through a Pace of Change Policy": {
+    "item_id": "2026-12-16::City Finance & Services::Motion 5. Preserving Affordable Housing and Preventing Tenant Displacement Through a Pace of Change Policy",
+    "meeting_date": "2026-12-16",
+    "meeting_type": "City Finance & Services",
+    "agenda_description": "Motion 5. Preserving Affordable Housing and Preventing Tenant Displacement Through a Pace of Change Policy",
+    "decision": "Carried Unanimously",
+    "summary": "Vancouver is considering a new \"Pace of Change Policy\" to protect existing affordable housing and prevent tenants from being displaced. This city-wide proposal directly affects renters and housing stability across Vancouver's neighbourhoods.",
+    "votes": {
+      "in_favour": [
+        "Councillor S Yi-Kieran",
+        "Councillor A Reilly",
+        "Councillor C Leslie",
+        "Councillor D Singh",
+        "Councillor C Dumont",
+        "Councillor B Burns",
+        "Mayor P Fry",
+        "Councillor S Smith"
+      ],
+      "opposed": [
+        "Councillor L Maloney"
+      ],
+      "abstained": [
+        "Councillor S Orr"
+      ],
+      "absent": [
+        "Councillor M Klassen"
+      ]
+    }
+  },
+  "2026-12-16::City Finance & Services::Motion 5. Preserving Affordable Housing and Preventing Tenant Displacement Through a Pace of Change Policy - Amendment": {
+    "item_id": "2026-12-16::City Finance & Services::Motion 5. Preserving Affordable Housing and Preventing Tenant Displacement Through a Pace of Change Policy - Amendment",
+    "meeting_date": "2026-12-16",
+    "meeting_type": "City Finance & Services",
+    "agenda_description": "Motion 5. Preserving Affordable Housing and Preventing Tenant Displacement Through a Pace of Change Policy - Amendment",
+    "decision": "Carried Unanimously",
+    "summary": "City Council unanimously passed a motion to implement a \"Pace of Change Policy\" amendment aimed at preserving affordable housing and preventing tenant displacement. While the provided text does not specify which exact neighbourhoods or individuals are affected, the policy broadly targets affordable housing preservation and tenant protection across the city.",
+    "votes": {
+      "in_favour": [
+        "Councillor L Maloney",
+        "Councillor D Singh",
+        "Councillor S Smith",
+        "Councillor B Burns",
+        "Councillor C Leslie",
+        "Councillor C Dumont",
+        "Councillor S Yi-Kieran",
+        "Mayor P Fry",
+        "Councillor S Orr",
+        "Councillor A Reilly"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": [
+        "Councillor M Klassen"
+      ]
+    }
+  },
+  "2026-12-16::City Finance & Services::Motion 4. Equipping the City to Expand Childcare Capacity": {
+    "item_id": "2026-12-16::City Finance & Services::Motion 4. Equipping the City to Expand Childcare Capacity",
+    "meeting_date": "2026-12-16",
+    "meeting_type": "City Finance & Services",
+    "agenda_description": "Motion 4. Equipping the City to Expand Childcare Capacity",
+    "decision": "Carried Unanimously",
+    "summary": "Based strictly on the provided context, the text only mentions the title of the proposal and that it was carried unanimously by the City Finance & Services committee. Because no details about specific changes or affected neighbourhoods are provided in the text, those specifics cannot be stated.",
+    "votes": {
+      "in_favour": [
+        "Mayor P Fry",
+        "Councillor L Maloney",
+        "Councillor D Singh",
+        "Councillor S Yi-Kieran",
+        "Councillor C Leslie",
+        "Councillor C Dumont",
+        "Councillor B Burns",
+        "Councillor M Klassen",
+        "Councillor S Orr",
+        "Councillor A Reilly",
+        "Councillor S Smith"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-16::City Finance & Services::Motion 4. Equipping the City to Expand Childcare Capacity - Amendment": {
+    "item_id": "2026-12-16::City Finance & Services::Motion 4. Equipping the City to Expand Childcare Capacity - Amendment",
+    "meeting_date": "2026-12-16",
+    "meeting_type": "City Finance & Services",
+    "agenda_description": "Motion 4. Equipping the City to Expand Childcare Capacity - Amendment",
+    "decision": "Carried Unanimously",
+    "summary": "Based on the title provided, this unpassed or passed council motion aims to equip the City to expand childcare capacity, potentially affecting families and neighborhoods city-wide by changing how the City approaches childcare development. However, because no further text was provided, specific neighborhood impacts and exact changes cannot be determined.",
+    "votes": {
+      "in_favour": [
+        "Councillor M Klassen",
+        "Councillor D Singh",
+        "Councillor S Yi-Kieran",
+        "Councillor S Orr",
+        "Councillor L Maloney",
+        "Councillor C Leslie",
+        "Councillor S Smith",
+        "Councillor B Burns",
+        "Mayor P Fry",
+        "Councillor A Reilly",
+        "Councillor C Dumont"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-16::City Finance & Services::Motion 3. Climate and Equity Assessment for New City Infrastructure": {
+    "item_id": "2026-12-16::City Finance & Services::Motion 3. Climate and Equity Assessment for New City Infrastructure",
+    "meeting_date": "2026-12-16",
+    "meeting_type": "City Finance & Services",
+    "agenda_description": "Motion 3. Climate and Equity Assessment for New City Infrastructure",
+    "decision": "Carried",
+    "summary": "Vancouver City Council has approved a new proposal to apply climate and equity assessments to all new city infrastructure. This change affects infrastructure planning city-wide, ensuring environmental and social fairness are considered in future projects.",
+    "votes": {
+      "in_favour": [
+        "Councillor A Reilly",
+        "Councillor D Singh",
+        "Councillor S Orr",
+        "Councillor L Maloney",
+        "Councillor C Leslie",
+        "Councillor S Yi-Kieran",
+        "Mayor P Fry",
+        "Councillor S Smith",
+        "Councillor C Dumont",
+        "Councillor B Burns"
+      ],
+      "opposed": [
+        "Councillor M Klassen"
+      ],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-16::City Finance & Services::Report 2. Heritage Incentive Program (HIP) 2026 Update and Grant Recommendation for 915 West Hastings Street (Vancouver ": {
+    "item_id": "2026-12-16::City Finance & Services::Report 2. Heritage Incentive Program (HIP) 2026 Update and Grant Recommendation for 915 West Hastings Street (Vancouver ",
+    "meeting_date": "2026-12-16",
+    "meeting_type": "City Finance & Services",
+    "agenda_description": "Report 2. Heritage Incentive Program (HIP) 2026 Update and Grant Recommendation for 915 West Hastings Street (Vancouver Club) - Amendment",
+    "decision": "Carried Unanimously",
+    "summary": "Vancouver City Council unanimously voted to update the Heritage Incentive Program for 2026 and approve a specific grant amendment for the Vancouver Club at 915 West Hastings Street. This decision directly affects the downtown neighbourhood by providing financial support to help preserve this historic downtown landmark.",
+    "votes": {
+      "in_favour": [
+        "Councillor L Maloney",
+        "Councillor C Dumont",
+        "Mayor P Fry",
+        "Councillor M Klassen",
+        "Councillor S Smith",
+        "Councillor S Yi-Kieran",
+        "Councillor B Burns",
+        "Councillor S Orr",
+        "Councillor A Reilly",
+        "Councillor C Leslie",
+        "Councillor D Singh"
+      ],
+      "opposed": [
+        "Councillor S Smith",
+        "Councillor A Reilly",
+        "Councillor C Leslie",
+        "Councillor S Yi-Kieran",
+        "Councillor B Burns",
+        "Councillor S Orr",
+        "Councillor D Singh"
+      ],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-15::Council::R3. 2027 Property Tax: Enabling Consideration of City Tax Mitigation Programs": {
+    "item_id": "2026-12-15::Council::R3. 2027 Property Tax: Enabling Consideration of City Tax Mitigation Programs",
+    "meeting_date": "2026-12-15",
+    "meeting_type": "Council",
+    "agenda_description": "R3. 2027 Property Tax: Enabling Consideration of City Tax Mitigation Programs",
+    "decision": "Carried Unanimously",
+    "summary": "The City of Vancouver unanimously passed a proposal to explore property tax mitigation programs to help manage the upcoming 2027 property tax changes. This city-wide initiative directly impacts all local residents and property owners by potentially altering how future tax increases are handled.",
+    "votes": {
+      "in_favour": [
+        "Councillor L Maloney",
+        "Councillor S Smith",
+        "Councillor S Yi-Kieran",
+        "Mayor P Fry",
+        "Councillor M Klassen",
+        "Councillor C Leslie",
+        "Councillor D Singh",
+        "Councillor C Dumont",
+        "Councillor B Burns",
+        "Councillor S Orr",
+        "Councillor A Reilly"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-15::Council::R2. Vancouver Civic Theatres Rental Rates 2027-2028": {
+    "item_id": "2026-12-15::Council::R2. Vancouver Civic Theatres Rental Rates 2027-2028",
+    "meeting_date": "2026-12-15",
+    "meeting_type": "Council",
+    "agenda_description": "R2. Vancouver Civic Theatres Rental Rates 2027-2028",
+    "decision": "Carried Unanimously",
+    "summary": "",
+    "votes": {
+      "in_favour": [
+        "Councillor M Klassen",
+        "Councillor S Orr",
+        "Councillor D Singh",
+        "Councillor S Smith",
+        "Councillor S Yi-Kieran",
+        "Councillor B Burns",
+        "Mayor P Fry",
+        "Councillor L Maloney",
+        "Councillor A Reilly",
+        "Councillor C Leslie",
+        "Councillor C Dumont"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-15::Council::New Business 3. Property Tax Exemption for the 900-990 West 12th Avenue Health Redevelopment": {
+    "item_id": "2026-12-15::Council::New Business 3. Property Tax Exemption for the 900-990 West 12th Avenue Health Redevelopment",
+    "meeting_date": "2026-12-15",
+    "meeting_type": "Council",
+    "agenda_description": "New Business 3. Property Tax Exemption for the 900-990 West 12th Avenue Health Redevelopment",
+    "decision": "Carried Unanimously",
+    "summary": "City Council unanimously approved a property tax exemption for the 900-990 West 12th Avenue Health Redevelopment project, directly affecting that specific health redevelopment site. This decision means the property will be exempt from municipal taxes as it moves forward.",
+    "votes": {
+      "in_favour": [
+        "Mayor P Fry",
+        "Councillor S Smith",
+        "Councillor C Dumont",
+        "Councillor S Yi-Kieran",
+        "Councillor L Maloney",
+        "Councillor A Reilly",
+        "Councillor C Leslie",
+        "Councillor D Singh",
+        "Councillor M Klassen",
+        "Councillor S Orr",
+        "Councillor B Burns"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-15::Council::New Business 2. Ram-Ping Up Support for Chinatown's 2027 Lunar New Year Spring Festival Celebration": {
+    "item_id": "2026-12-15::Council::New Business 2. Ram-Ping Up Support for Chinatown's 2027 Lunar New Year Spring Festival Celebration",
+    "meeting_date": "2026-12-15",
+    "meeting_type": "Council",
+    "agenda_description": "New Business 2. Ram-Ping Up Support for Chinatown's 2027 Lunar New Year Spring Festival Celebration",
+    "decision": "Carried Unanimously",
+    "summary": "Vancouver City Council unanimously agreed to ramp up support for Chinatown's 2027 Lunar New Year Spring Festival celebration. This decision directly impacts residents and businesses in the historic Chinatown neighbourhood by bringing increased civic backing to their annual cultural event.",
+    "votes": {
+      "in_favour": [
+        "Councillor S Orr",
+        "Councillor D Singh",
+        "Councillor S Smith",
+        "Councillor B Burns",
+        "Mayor P Fry",
+        "Councillor M Klassen",
+        "Councillor A Reilly",
+        "Councillor S Yi-Kieran",
+        "Councillor L Maloney",
+        "Councillor C Leslie",
+        "Councillor C Dumont"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-15::Council::R1g. Proposed 2027 Operating and Capital Budget - Referral to next Council meeting": {
+    "item_id": "2026-12-15::Council::R1g. Proposed 2027 Operating and Capital Budget - Referral to next Council meeting",
+    "meeting_date": "2026-12-15",
+    "meeting_type": "Council",
+    "agenda_description": "R1g. Proposed 2027 Operating and Capital Budget - Referral to next Council meeting",
+    "decision": "Carried Unanimously",
+    "summary": "City Council unanimously voted to refer the proposed 2027 Operating and Capital Budget to the next Council meeting for further discussion. This procedural delay affects the entire city of Vancouver, as it postpones final decisions on upcoming municipal spending and financial planning.",
+    "votes": {
+      "in_favour": [
+        "Mayor P Fry",
+        "Councillor L Maloney",
+        "Councillor C Leslie",
+        "Councillor D Singh",
+        "Councillor C Dumont",
+        "Councillor S Yi-Kieran",
+        "Councillor M Klassen",
+        "Councillor B Burns",
+        "Councillor S Orr",
+        "Councillor A Reilly",
+        "Councillor S Smith"
+      ],
+      "opposed": [],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-15::Council::R1f. 2027 Fee Increases for Rezoning, Development, Building, and Other Related Applications and Permits": {
+    "item_id": "2026-12-15::Council::R1f. 2027 Fee Increases for Rezoning, Development, Building, and Other Related Applications and Permits",
+    "meeting_date": "2026-12-15",
+    "meeting_type": "Council",
+    "agenda_description": "R1f. 2027 Fee Increases for Rezoning, Development, Building, and Other Related Applications and Permits",
+    "decision": "Carried",
+    "summary": "Vancouver City Council has approved increases to fees for rezoning, development, building, and related applications and permits, which will take effect in 2027. This change directly affects anyone applying for these specific permits across the city.",
+    "votes": {
+      "in_favour": [
+        "Mayor P Fry",
+        "Councillor L Maloney",
+        "Councillor C Dumont",
+        "Councillor S Yi-Kieran",
+        "Councillor S Orr",
+        "Councillor D Singh",
+        "Councillor A Reilly",
+        "Councillor C Leslie",
+        "Councillor S Smith",
+        "Councillor B Burns"
+      ],
+      "opposed": [
+        "Councillor M Klassen"
+      ],
+      "abstained": [],
+      "absent": []
+    }
+  },
+  "2026-12-15::Council::R1f. 2027 Fee Increases for Rezoning, Development, Building, and Other Related Applications and Permits - Amendment": {
+    "item_id": "2026-12-15::Council::R1f. 2027 Fee Increases for Rezoning, Development, Building, and Other Related Applications and Permits - Amendment",
+    "meeting_date": "2026-12-15",
+    "meeting_type": "Council",
+    "agenda_description": "R1f. 2027 Fee Increases for Rezoning, Development, Building, and Other Related Applications and Permits - Amendment",
+    "decision": "Carried",
+    "summary": "",
+    "votes": {
+      "in_favour": [
+        "Councillor C Leslie",
+        "Mayor P Fry",
+        "Councillor A Reilly",
+        "Councillor S Smith",
+        "Councillor S Yi-Kieran",
+        "Councillor S Orr",
+        "Councillor L Maloney",
+        "Councillor D Singh",
+        "Councillor C Dumont",
+        "Councillor B Burns"
+      ],
+      "opposed": [
+        "Councillor M Klassen"
+      ],
+      "abstained": [],
+      "absent": []
     }
   }
 }
